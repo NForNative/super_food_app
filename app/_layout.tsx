@@ -1,24 +1,27 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import {SplashScreen, Stack} from "expo-router";
+import "./globals.css";
+import {useFonts} from "expo-font";
+import {useEffect} from "react";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  const [fontLoaded, error] = useFonts({
+    "Roboto-Bold": require(`../assets/fonts/Roboto-Bold.ttf`),
+    "Roboto-Regular": require(`../assets/fonts/Roboto-Regular.ttf`),
+    "Roboto-Light": require(`../assets/fonts/Roboto-Light.ttf`),
+    "Roboto-Medium": require(`../assets/fonts/Roboto-Medium.ttf`),
+    "Roboto-SemiBold": require(`../assets/fonts/Roboto-SemiBold.ttf`),
+    "Roboto-Thin": require(`../assets/fonts/Roboto-Thin.ttf`),
+    "Nunito-Regular": require(`../assets/fonts/Nunito-Regular.ttf`),
+    "Nunito-Medium": require(`../assets/fonts/Nunito-Medium.ttf`),
+    "Nunito-Bold": require(`../assets/fonts/Nunito-Bold.ttf`),
+    "Nunito-SemiBold": require(`../assets/fonts/Nunito-SemiBold.ttf`),
+    "Nunito-Light": require(`../assets/fonts/Nunito-Light.ttf`),
+  });
 
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+  useEffect(()=> {
+  if (error) throw error;
+  if (fontLoaded) SplashScreen.hideAsync();
+  },[fontLoaded, error]);
+
+  return <Stack screenOptions={{ headerShown: false }}/>;
 }
