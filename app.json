@@ -10,7 +10,7 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier":"com.nfornative.superfood"
+      "bundleIdentifier": "com.nfornative.superfood"
     },
     "android": {
       "adaptiveIcon": {
@@ -41,7 +41,16 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      [
+        "@sentry/react-native/expo",
+        {
+          "url": "https://sentry.io/",
+          "project": "super_food_ordering",
+          "organization": "nathfornative"
+        }
+      ],
+      "@sentry/react-native"
     ],
     "experiments": {
       "typedRoutes": true,
