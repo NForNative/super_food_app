@@ -1,5 +1,5 @@
-import {Account, Avatars, Client, Databases, ID, Query} from "react-native-appwrite";
-import {CreateUserParams, SignInParams} from "@/type";
+import {Account, Avatars, Client, Databases, ID, Query, Storage} from "react-native-appwrite";
+import {CreateUserParams, GetMenuParams, SignInParams} from "@/type";
 
 
 export const appwriteConfig = {
@@ -7,7 +7,12 @@ export const appwriteConfig = {
     platform: 'com.nfornative.superfood',
     projectId: process.env.EXPO_PUBLIC_APPWRITE_PROJECT_ID!,
     databaseId: '6a3eb81e00021368603c',
-    userCollectionId: '6a3eb87a00271b8a2990'
+    bucketId: '6a413e5d0003efcaf33d',
+    userCollectionId: '6a3eb87a00271b8a2990',
+    categoriesCollectionId: '6a4138f70021e556f758',
+    menuCollectionId: '6a4139d3002041ea2f51',
+    customizationsCollectionId: '6a413bd6002e43ccdf92',
+    menuCustomizationsCollectionId: '6a413d1c000bcfde9ae0'
 }
 
 export const client = new Client();
@@ -19,7 +24,8 @@ client
 
 export const account = new Account(client);
 export const databases = new Databases(client);
-const avatars = new Avatars(client);
+export const storage = new Storage(client);
+export const avatars = new Avatars(client);
 
 export const createUser = async ({email, password, name}: CreateUserParams) => {
     try {
@@ -70,3 +76,34 @@ export const getCurrentUser = async () => {
         throw new Error(e as string);
     }
 }
+
+export const getMenu = async ({category, query}: GetMenuParams) => {
+    try {
+        const queries: string[] = [];
+
+        if (category) queries.push(Query.equal('categories', category));
+        if (query) queries.push(Query.search('name', query));
+
+        const menus = await databases.listDocuments(
+            appwriteConfig.databaseId,
+            appwriteConfig.menuCollectionId,
+            queries
+        )
+        return menus.documents;
+    } catch (e) {
+        throw new Error(e as string);
+    }
+}
+
+export const getCategories = async () => {
+    try {
+        const categories = await databases.listDocuments(
+            appwriteConfig.databaseId,
+            appwriteConfig.categoriesCollectionId,
+        )
+        return categories.documents;
+    } catch (e) {
+        throw new Error(e as string);
+    }
+}
+
